@@ -1,48 +1,856 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandile Web Solutions</title>
+
+    <meta name="description" content="Sandile Web Solutions creates professional, modern and responsive websites for businesses in Richards Bay and beyond.">
+
+    <meta name="theme-color" content="#101827">
+
+    <title>Sandile Web Solutions | Professional Website Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="home">
-    <header class="site-header">
-        <div class="logo-group">
-            <img src="images/logo.png" alt="Sandile Web Solutions Logo" class="logo-main">
-        </div>
-        <nav class="navbar">
-            <ul>
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header" id="top">
+        <nav class="navbar container">
+
+            <a href="#" class="logo footer-logo">
+            <img src="images/file_000000002d70820885829c2dd31cd9fa.png" alt="Sandile Web Solutions Logo">
+
+                
+                <span>
+                    <strong>Sandile</strong>
+                    <small>WEB SOLUTIONS</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trust">Trust</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#process">Our Process</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
             </ul>
+
         </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <!-- Big Logo2 Image -->
-            <div class="hero-logo">
-                <img src="images/logo2.png" alt="Sandile Web Solutions Main Logo">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-background"></div>
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="eyebrow">
+                        WEBSITE DESIGN & DEVELOPMENT
+                    </span>
+
+                    <h1>
+                        Your Business.
+                        <span>Elevated Online.</span>
+                    </h1>
+
+                    <p>
+                        We create modern, professional websites that
+                        help businesses establish their online presence,
+                        showcase their services and connect with more customers.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            Start Your Project
+                        </a>
+
+                        <a href="#portfolio" class="btn btn-outline">
+                            Explore Our Work
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span class="status-dot"></span>
+                        Serving Richards Bay and surrounding areas
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="visual-window">
+
+                        <div class="window-top">
+                            <div class="window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>yourbusiness.co.za</span>
+                        </div>
+
+                        <div class="visual-image">
+                            <div class="visual-overlay">
+                                <span>YOUR BUSINESS</span>
+                                <h2>A Better Digital Experience.</h2>
+                                <span class="visual-button">DISCOVER MORE</span>
+                            </div>
+                        </div>
+
+                        <div class="visual-footer">
+                            <span>Modern Design</span>
+                            <span>Responsive Layout</span>
+                            <span>Built For Business</span>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-label">
+                        <strong>100%</strong>
+                        <span>Responsive Design</span>
+                    </div>
+
+                </div>
+
             </div>
-            
-            <h1>Welcome to Sandile Web Solutions</h1>
-            <p>Professional web development and digital solutions for your business. We deliver modern, responsive, and high-quality websites tailored to your needs.</p>
-            <a href="contact.html" class="cta-btn">Get in Touch</a>
+
         </section>
+
+        <!-- VALUE STRIP -->
+
+        <section class="value-strip">
+            <div class="container value-grid">
+
+                <div>
+                    <strong>Modern Design</strong>
+                    <span>Professional presentation</span>
+                </div>
+
+                <div>
+                    <strong>Mobile First</strong>
+                    <span>Designed for every screen</span>
+                </div>
+
+                <div>
+                    <strong>Business Focused</strong>
+                    <span>Built around your goals</span>
+                </div>
+
+                <div>
+                    <strong>Direct Contact</strong>
+                    <span>Make it easier to connect</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TRUST SECTION -->
+
+<section class="section trust-section" id="trust">
+
+    <div class="container">
+
+        <div class="trust-heading">
+            <span class="eyebrow">WHY WORK WITH US</span>
+
+            <h2>
+                More than just a website.
+                <span>A partner in your business growth.</span>
+            </h2>
+
+            <p>
+                Choosing someone to build your business website is an
+                important decision. We make the process straightforward
+                through clear communication, thoughtful design and a
+                commitment to delivering quality work.
+            </p>
+        </div>
+
+        <!-- FOUNDER TRUST PROFILE -->
+
+<div class="founder-profile">
+
+    <div class="founder-photo">
+        <img src="images/IMG_20251219_124220_656~2.jpg"
+             alt="Sandile Thabede, Founder of Sandile Web Solutions">
+    </div>
+
+    <div class="founder-info">
+
+        <span class="eyebrow">MEET THE FOUNDER</span>
+
+        <h2>Built with purpose. <span>Driven by results.</span></h2>
+
+        <p>
+            My name is Sandile Thabede, founder of Sandile Web Solutions.
+            I started this business with a vision to help businesses
+            establish a strong and professional online presence.
+        </p>
+
+        <p>
+            I believe every business deserves access to quality
+            digital solutions. My focus is on understanding each
+            client's needs and building websites that represent
+            their business professionally.
+        </p>
+
+        <div class="founder-signature">
+            <strong>Sandile Thabede</strong>
+            <span>Founder — Sandile Web Solutions</span>
+        </div>
+
+    </div>
+
+</div>
+
+        <div class="trust-grid">
+
+            <div class="trust-card">
+                <div class="trust-icon">01</div>
+                <h3>Clear Communication</h3>
+                <p>
+                    You'll know what's happening throughout your project.
+                    We keep communication simple, transparent and direct.
+                </p>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-icon">02</div>
+                <h3>Designed Around You</h3>
+                <p>
+                    Your business is unique. We take time to understand
+                    your services and create a website that reflects
+                    your brand and business objectives.
+                </p>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-icon">03</div>
+                <h3>Quality & Professionalism</h3>
+                <p>
+                    We focus on clean layouts, thoughtful details and
+                    responsive experiences that present your business
+                    professionally across devices.
+                </p>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-icon">04</div>
+                <h3>A Straightforward Process</h3>
+                <p>
+                    From the first conversation to the final website,
+                    we keep things organised so you understand each
+                    stage of your project.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="trust-bottom">
+            <div>
+                <strong>Your business deserves a professional online presence.</strong>
+                <span>Let's build something that represents it properly.</span>
+            </div>
+
+            <a href="#contact" class="btn btn-primary">
+                Discuss Your Project →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="section about-section" id="about">
+
+            <div class="container about-grid">
+
+                <div class="about-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                        alt="Modern professional workspace"
+                        loading="lazy"
+                    >
+
+                    <div class="image-caption">
+                        <span>OUR APPROACH</span>
+                        <strong>Technology with purpose.</strong>
+                    </div>
+                </div>
+
+                <div class="about-content">
+
+                    <span class="eyebrow">ABOUT SANDILE WEB SOLUTIONS</span>
+
+                    <h2>
+                        We help businesses
+                        <span>show up professionally.</span>
+                    </h2>
+
+                    <p>
+                        Every business deserves an opportunity to present
+                        itself professionally in the digital world.
+                    </p>
+
+                    <p>
+                        Sandile Web Solutions focuses on creating modern,
+                        accessible and responsive websites that communicate
+                        your brand, highlight your services and make it
+                        easier for customers to reach you.
+                    </p>
+
+                    <p>
+                        Whether you're running a restaurant, accommodation
+                        business, salon or service company, we build digital
+                        experiences designed around your business.
+                    </p>
+
+                    <a href="#services" class="text-link">
+                        Discover our services →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICES SECTION -->
+
+        <section class="section services-section" id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">WHAT WE DO</span>
+                    <h2>Digital solutions for <span>your business.</span></h2>
+                    <p>
+                        Everything you need to establish a professional
+                        online presence.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-item">
+                        <div class="service-icon">01</div>
+                        <h3>Business Websites</h3>
+                        <p>
+                            Professional websites that introduce your
+                            business, communicate your services and
+                            build customer confidence.
+                        </p>
+                    </article>
+
+                    <article class="service-item">
+                        <div class="service-icon">02</div>
+                        <h3>Restaurant Websites</h3>
+                        <p>
+                            Showcase your menu, food, location, opening
+                            hours and contact details in one place.
+                        </p>
+                    </article>
+
+                    <article class="service-item">
+                        <div class="service-icon">03</div>
+                        <h3>Guesthouse Websites</h3>
+                        <p>
+                            Present your rooms, accommodation facilities,
+                            photographs and booking enquiries.
+                        </p>
+                    </article>
+
+                    <article class="service-item">
+                        <div class="service-icon">04</div>
+                        <h3>Website Redesign</h3>
+                        <p>
+                            Give an existing website a more modern,
+                            professional and user-friendly appearance.
+                        </p>
+                    </article>
+
+                    <article class="service-item">
+                        <div class="service-icon">05</div>
+                        <h3>Mobile Responsive Design</h3>
+                        <p>
+                            Ensure your website works smoothly across
+                            smartphones, tablets and desktop computers.
+                        </p>
+                    </article>
+
+                    <article class="service-item">
+                        <div class="service-icon">06</div>
+                        <h3>Website Maintenance</h3>
+                        <p>
+                            Keep your website updated with relevant
+                            information, content and improvements.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PORTFOLIO SECTION -->
+
+        <section class="section portfolio-section" id="portfolio">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">OUR PORTFOLIO</span>
+                    <h2>Work that speaks <span>for itself.</span></h2>
+                    <p>
+                        Explore our website concepts and demonstrations.
+                    </p>
+                </div>
+
+                <div class="portfolio-grid">
+
+                    <!-- RESTAURANT DEMO -->
+
+                    <article class="portfolio-card">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+                                alt="Restaurant dining experience"
+                                loading="lazy"
+                            >
+
+                            <span class="portfolio-category">
+                                RESTAURANT DEMO
+                            </span>
+                        </div>
+
+                        <div class="portfolio-info">
+                            <div>
+                                <h3>Restaurant Website</h3>
+                                <p>
+                                    A modern restaurant website concept
+                                    featuring food, menus and customer enquiries.
+                                </p>
+                            </div>
+
+                            <!-- ADD YOUR RESTAURANT WEBSITE LINK HERE -->
+
+                            <a
+                                href="https://sandile44.github.io/Restaurant/"
+                                class="portfolio-link"
+                                id="restaurantDemoLink"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Demonstration →
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <!-- GUESTHOUSE DEMO -->
+
+                    <article class="portfolio-card">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85"
+                                alt="Luxury accommodation"
+                                loading="lazy"
+                            >
+
+                            <span class="portfolio-category">
+                                GUESTHOUSE DEMO
+                            </span>
+                        </div>
+
+                        <div class="portfolio-info">
+                            <div>
+                                <h3>Guesthouse Website</h3>
+                                <p>
+                                    An accommodation website concept
+                                    designed to showcase rooms and facilities.
+                                </p>
+                            </div>
+
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+
+                    </article>
+
+                    <!-- BUSINESS WEBSITE DEMO -->
+
+                    <article class="portfolio-card">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
+                                alt="Professional office environment"
+                                loading="lazy"
+                            >
+
+                            <span class="portfolio-category">
+                                BUSINESS WEBSITE
+                            </span>
+                        </div>
+
+                        <div class="portfolio-info">
+                            <div>
+                                <h3>Corporate Website</h3>
+                                <p>
+                                    A clean and professional business
+                                    website concept for service providers.
+                                </p>
+                            </div>
+
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="portfolio-disclaimer">
+                    Portfolio images are illustrative. Demonstration
+                    projects are website concepts, not client endorsements.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- WHY CHOOSE US -->
+
+        <section class="section why-section">
+
+            <div class="container why-grid">
+
+                <div class="why-content">
+
+                    <span class="eyebrow">WHY WORK WITH US</span>
+
+                    <h2>
+                        More than just a
+                        <span>website.</span>
+                    </h2>
+
+                    <p>
+                        Your website should do more than simply exist.
+                        It should communicate your value, represent
+                        your business and make it easier for customers
+                        to take action.
+                    </p>
+
+                    <div class="why-points">
+
+                        <div>
+                            <span class="check">✓</span>
+                            <div>
+                                <strong>Built around your business</strong>
+                                <p>Design and content tailored to your services.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="check">✓</span>
+                            <div>
+                                <strong>Simple customer experience</strong>
+                                <p>Clear navigation and accessible contact options.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="check">✓</span>
+                            <div>
+                                <strong>Professional presentation</strong>
+                                <p>A consistent and polished digital identity.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="check">✓</span>
+                            <div>
+                                <strong>Ongoing support</strong>
+                                <p>Maintenance and assistance when required.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="why-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85"
+                        alt="Website analytics on a laptop"
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROCESS SECTION -->
+
+        <section class="section process-section" id="process">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">HOW WE WORK</span>
+                    <h2>From idea to <span>online.</span></h2>
+                    <p>
+                        A straightforward process that keeps your project moving.
+                    </p>
+                </div>
+
+                <div class="process-grid">
+
+                    <div class="process-item">
+                        <span>01</span>
+                        <h3>Discovery</h3>
+                        <p>
+                            We learn about your business, services,
+                            audience and website requirements.
+                        </p>
+                    </div>
+
+                    <div class="process-item">
+                        <span>02</span>
+                        <h3>Design</h3>
+                        <p>
+                            We develop a website layout that reflects
+                            your brand and business objectives.
+                        </p>
+                    </div>
+
+                    <div class="process-item">
+                        <span>03</span>
+                        <h3>Development</h3>
+                        <p>
+                            We build, test and optimise your website
+                            across different screen sizes.
+                        </p>
+                    </div>
+
+                    <div class="process-item">
+                        <span>04</span>
+                        <h3>Launch</h3>
+                        <p>
+                            Your approved website goes live and is
+                            ready for customers to explore.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CALL TO ACTION -->
+
+        <section class="cta-section">
+
+            <div class="container cta-content">
+
+                <span class="eyebrow">LET'S BUILD SOMETHING</span>
+
+                <h2>
+                    Ready to take your
+                    <span>business online?</span>
+                </h2>
+
+                <p>
+                    Let's discuss your business and create a website
+                    that represents it professionally.
+                </p>
+
+                <a href="#contact" class="btn btn-light">
+                    Discuss Your Project →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+
+        <section class="section contact-section" id="contact">
+
+            <div class="container contact-grid">
+
+                <div class="contact-info">
+
+                    <span class="eyebrow">GET IN TOUCH</span>
+
+                    <h2>
+                        Let's talk about
+                        <span>your next project.</span>
+                    </h2>
+
+                    <p>
+                        Have a business that needs a website?
+                        Get in touch and let's discuss how we can help.
+                    </p>
+
+                    <div class="contact-detail">
+                        <span>LOCATION</span>
+                        <strong>Richards Bay, KwaZulu-Natal</strong>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>EMAIL</span>
+                        <strong>thabethesandile44@gmail.com</strong>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>AVAILABILITY</span>
+                        <strong>Available for new projects</strong>
+                    </div>
+
+                </div>
+
+                <div class="contact-form-wrapper">
+
+                    <form id="contactForm">
+
+                        <h3>Tell us about your project</h3>
+
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="business">Business Name</label>
+                            <input
+                                type="text"
+                                id="business"
+                                name="business"
+                                placeholder="Your business name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Tell us what you need</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                placeholder="Describe your website requirements..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-button">
+                            Send Enquiry →
+                        </button>
+
+                        <p class="form-note">
+                            Your enquiry will be prepared for WhatsApp.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-    <p>
-        Sandile Web Solutions &copy; 2025 | 
-        Email: <a href="mailto:thabethesandile44@gmail.com">thabethesandile44@gmail.com</a> | 
-        Phone: <a href="tel:0717378540">0717378540</a>
-    </p>
-</footer>
+    <!-- FOOTER -->
 
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+       <a href="#" class="logo footer-logo">
+            <img src="images/file_000000002d70820885829c2dd31cd9fa.png" alt="Sandile Web Solutions Logo">
+
+                
+                <span>
+                    <strong>Sandile</strong>
+                    <small>WEB SOLUTIONS</small>
+                </span>
+            </a>
+
+
+            <p>
+                Professional websites. Better digital experiences.
+            </p>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © <span id="currentYear"></span>
+                    Sandile Web Solutions. All rights reserved.
+                </span>
+
+                <span>Built by Sandile Thabede.</span>
+            </div>
+
+        </div>
+
+    </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
