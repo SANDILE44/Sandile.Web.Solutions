@@ -12,10 +12,8 @@ const CONFIG = {
 
     whatsappNumber: "27717378540",
 
-    // Your receiving email address
-    emailAddress: "thabethesandile44@gmail.com",
+    formspreeEndpoint: "https://formspree.io/f/xqpbdjkg",
 
-    // Restaurant demonstration
     restaurantDemo: "https://sandile44.github.io/Restaurant/",
 
     animations: true
@@ -50,7 +48,9 @@ if (menuToggle && navLinks) {
         link.addEventListener("click", () => {
 
             navLinks.classList.remove("active");
+
             menuToggle.setAttribute("aria-expanded", "false");
+
             menuToggle.setAttribute("aria-label", "Open navigation");
 
         });
@@ -65,6 +65,7 @@ if (menuToggle && navLinks) {
         ) {
 
             navLinks.classList.remove("active");
+
             menuToggle.setAttribute("aria-expanded", "false");
 
         }
@@ -76,6 +77,7 @@ if (menuToggle && navLinks) {
         if (event.key === "Escape") {
 
             navLinks.classList.remove("active");
+
             menuToggle.setAttribute("aria-expanded", "false");
 
         }
@@ -121,18 +123,29 @@ if (restaurantDemoLink) {
 
 /* =========================================
    4. CONTACT FORM
-   WHATSAPP + EMAIL
+   FORMSPREE EMAIL + WHATSAPP
 ========================================= */
 
 const contactForm = document.getElementById("contactForm");
 
-if (contactForm) {
+const formStatus = document.getElementById("formStatus");
 
-    contactForm.addEventListener("submit", event => {
+const submitBtn = document.getElementById("submitBtn");
+
+const whatsappBtn = document.getElementById("whatsappBtn");
+
+
+/* =========================================
+   EMAIL ENQUIRY — FORMSPREE
+========================================= */
+
+if (contactForm && submitBtn && formStatus) {
+
+    contactForm.addEventListener("submit", async event => {
 
         event.preventDefault();
 
-        // Validate form
+        // Validate the form
 
         if (!contactForm.checkValidity()) {
 
@@ -141,6 +154,143 @@ if (contactForm) {
             return;
 
         }
+
+        // Collect customer information
+
+        const formData = new FormData(contactForm);
+
+        const name = formData.get("name").trim();
+
+        const business = formData.get("business").trim();
+
+        const email = formData.get("email").trim();
+
+        const message = formData.get("message").trim();
+
+
+        // Prepare submission data
+
+        const submissionData = {
+
+            name: name,
+
+            business: business,
+
+            email: email,
+
+            message: message,
+
+            _subject: `New Website Enquiry - ${business}`
+
+        };
+
+
+        // Show loading state
+
+        submitBtn.disabled = true;
+
+        submitBtn.textContent = "Sending...";
+
+        formStatus.textContent = "";
+
+        formStatus.style.color = "";
+
+
+        try {
+
+            // Send enquiry to Formspree
+
+            const response = await fetch(CONFIG.formspreeEndpoint, {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json",
+
+                    "Accept": "application/json"
+
+                },
+
+                body: JSON.stringify(submissionData)
+
+            });
+
+
+            const result = await response.json();
+
+
+            if (response.ok) {
+
+                // Successful submission
+
+                formStatus.textContent =
+                    "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.";
+
+                formStatus.style.color = "green";
+
+                contactForm.reset();
+
+            } else {
+
+                // Formspree returned an error
+
+                const errorMessage = result.errors
+                    ? result.errors.map(error => error.message).join(", ")
+                    : "Something went wrong. Please try again.";
+
+                formStatus.textContent = errorMessage;
+
+                formStatus.style.color = "red";
+
+                console.error("Formspree response:", result);
+
+            }
+
+        } catch (error) {
+
+            // Network or connection error
+
+            formStatus.textContent =
+                "Unable to send your enquiry. Please check your internet connection and try again.";
+
+            formStatus.style.color = "red";
+
+            console.error("Formspree error:", error);
+
+        } finally {
+
+            // Restore submit button
+
+            submitBtn.disabled = false;
+
+            submitBtn.textContent = "Send Enquiry →";
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   WHATSAPP ENQUIRY
+========================================= */
+
+if (whatsappBtn && contactForm) {
+
+    whatsappBtn.addEventListener("click", () => {
+
+        // Validate the form
+
+        if (!contactForm.checkValidity()) {
+
+            contactForm.reportValidity();
+
+            return;
+
+        }
+
 
         // Collect customer information
 
@@ -153,16 +303,7 @@ if (contactForm) {
         const message = document.getElementById("message").value.trim();
 
 
-        if (!name || !business || !email || !message) {
-
-            alert("Please complete all fields.");
-
-            return;
-
-        }
-
-
-        // Build enquiry
+        // Prepare WhatsApp message
 
         const enquiry = `
 NEW WEBSITE ENQUIRY
@@ -186,49 +327,15 @@ Sent through the Sandile Web Solutions website.
         `.trim();
 
 
-        /* =================================
-           WHATSAPP ENQUIRY
-        ================================= */
+        // Generate WhatsApp URL
 
         const whatsappURL =
             `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(enquiry)}`;
 
 
-        /* =================================
-           EMAIL ENQUIRY
-        ================================= */
+        // Open WhatsApp
 
-        const emailSubject =
-            `Website Enquiry - ${business}`;
-
-        const emailBody = encodeURIComponent(enquiry);
-
-        const emailURL =
-            `mailto:${CONFIG.emailAddress}?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`;
-
-
-        /* =================================
-           CONTACT OPTIONS
-        ================================= */
-
-        const choice = confirm(
-            "How would you like to send your enquiry?\n\n" +
-            "OK = WhatsApp\n" +
-            "Cancel = Email"
-        );
-
-        if (choice) {
-
-            window.open(
-                whatsappURL,
-                "_blank"
-            );
-
-        } else {
-
-            window.location.href = emailURL;
-
-        }
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
     });
 
@@ -287,8 +394,11 @@ if (CONFIG.animations && "IntersectionObserver" in window) {
             },
 
             {
+
                 threshold: 0.12,
+
                 rootMargin: "0px 0px -40px 0px"
+
             }
 
         );
@@ -315,7 +425,9 @@ if (header) {
     window.addEventListener("scroll", () => {
 
         header.style.boxShadow = window.scrollY > 40
+
             ? "0 5px 25px rgba(0,0,0,0.15)"
+
             : "none";
 
     }, { passive: true });
@@ -341,21 +453,37 @@ document.body.appendChild(backToTop);
 Object.assign(backToTop.style, {
 
     position: "fixed",
+
     bottom: "25px",
+
     right: "25px",
+
     width: "45px",
+
     height: "45px",
+
     border: "none",
+
     borderRadius: "6px",
+
     background: "#d5ad65",
+
     color: "#101827",
+
     fontSize: "23px",
+
     fontWeight: "bold",
+
     cursor: "pointer",
+
     zIndex: "999",
+
     opacity: "0",
+
     visibility: "hidden",
+
     transform: "translateY(10px)",
+
     transition: "all 0.3s ease"
 
 });
@@ -370,7 +498,9 @@ window.addEventListener("scroll", () => {
     backToTop.style.visibility = visible ? "visible" : "hidden";
 
     backToTop.style.transform = visible
+
         ? "translateY(0)"
+
         : "translateY(10px)";
 
 }, { passive: true });
@@ -379,8 +509,11 @@ window.addEventListener("scroll", () => {
 backToTop.addEventListener("click", () => {
 
     window.scrollTo({
+
         top: 0,
+
         behavior: "smooth"
+
     });
 
 });
