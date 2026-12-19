@@ -508,3 +508,47 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 });
+
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // Collect form information
+    const name = document.getElementById("name").value.trim();
+    const business = document.getElementById("business").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    // Your WhatsApp number
+    // Replace this with your actual number.
+    // Format: South African country code + number, without the leading zero.
+    const phoneNumber = "27717378540";
+
+    // Create enquiry message
+    const whatsappMessage = `
+NEW WEBSITE ENQUIRY
+Sandile Web Solutions
+
+Name: ${name}
+
+Business Name: ${business}
+
+Email: ${email}
+
+Project Requirements:
+${message}
+
+Sent through the Sandile Web Solutions website.
+    `;
+
+    // Encode message for WhatsApp URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+
+    // Open WhatsApp
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+    window.open(whatsappURL, "_blank");
+
+});
