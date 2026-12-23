@@ -1,4 +1,4 @@
-```javascript
+
 /* =========================================
    SANDILE WEB SOLUTIONS
    Interactive Website Functionality
@@ -11,13 +11,10 @@
 
 const CONFIG = {
 
-    // WhatsApp number in international format.
     whatsappNumber: "27717378540",
 
-    // Live restaurant demonstration.
     restaurantDemo: "https://sandile44.github.io/Restaurant/",
 
-    // Enable or disable scroll animations.
     animations: true
 
 };
@@ -32,80 +29,92 @@ const navLinks = document.getElementById("navLinks");
 
 if (menuToggle && navLinks) {
 
-    menuToggle.addEventListener("click", () => {
+    // Function to open and close navigation.
 
-        const isOpen = navLinks.classList.toggle("active");
+    function toggleNavigation(forceClose = false) {
+
+        const isOpen = navLinks.classList.contains("active");
+
+        const shouldOpen = forceClose ? false : !isOpen;
+
+        navLinks.classList.toggle("active", shouldOpen);
+
+        menuToggle.classList.toggle("active", shouldOpen);
 
         menuToggle.setAttribute(
             "aria-expanded",
-            String(isOpen)
+            String(shouldOpen)
         );
 
         menuToggle.setAttribute(
             "aria-label",
-            isOpen ? "Close navigation" : "Open navigation"
+            shouldOpen ? "Close navigation" : "Open navigation"
         );
+
+    }
+
+
+    // Toggle navigation when hamburger is clicked.
+
+    menuToggle.addEventListener("click", event => {
+
+        event.stopPropagation();
+
+        toggleNavigation();
 
     });
 
 
-    // Close menu after selecting a navigation link.
+    // Close navigation when a link is selected.
 
     navLinks.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", () => {
 
-            navLinks.classList.remove("active");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation"
-            );
+            toggleNavigation(true);
 
         });
 
     });
 
 
-    // Close menu when clicking outside navigation.
+    // Close navigation when clicking outside.
 
     document.addEventListener("click", event => {
 
         const clickedInsideMenu = navLinks.contains(event.target);
+
         const clickedToggle = menuToggle.contains(event.target);
 
         if (!clickedInsideMenu && !clickedToggle) {
 
-            navLinks.classList.remove("active");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation"
-            );
+            toggleNavigation(true);
 
         }
 
     });
 
 
-    // Close menu when pressing Escape.
+    // Close navigation using Escape.
 
     document.addEventListener("keydown", event => {
 
         if (event.key === "Escape") {
 
-            navLinks.classList.remove("active");
+            toggleNavigation(true);
 
-            menuToggle.setAttribute("aria-expanded", "false");
+        }
 
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation"
-            );
+    });
+
+
+    // Close mobile navigation when screen becomes desktop-sized.
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 900) {
+
+            toggleNavigation(true);
 
         }
 
@@ -177,7 +186,7 @@ if (CONFIG.animations && "IntersectionObserver" in window) {
     );
 
 
-    // Respect visitors who prefer reduced motion.
+    // Respect reduced-motion preferences.
 
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -266,8 +275,6 @@ if (header) {
 /* =========================================
    6. BACK TO TOP BUTTON
 ========================================= */
-
-// Create button dynamically.
 
 const backToTop = document.createElement("button");
 
@@ -367,11 +374,6 @@ backToTop.addEventListener("click", () => {
    7. CURRENT PAGE INITIALIZATION
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    console.log(
-        "Sandile Web Solutions successfully initialized."
-    );
-
-});
-```
+console.log(
+    "Sandile Web Solutions successfully initialized."
+);
