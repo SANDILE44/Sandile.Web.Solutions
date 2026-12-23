@@ -1671,34 +1671,62 @@ a img{
     width: auto;
 } 
 
-
+```css
 /* =========================================
-   HAMBURGER MENU
+   HAMBURGER MENU — VISIBILITY FIX
 ========================================= */
 
 .menu-toggle {
     display: none;
+    width: 46px;
+    height: 42px;
+    padding: 9px;
     flex-direction: column;
     justify-content: space-between;
-    width: 30px;
-    height: 22px;
-    padding: 0;
-    border: none;
-    background: transparent;
+    align-items: center;
+
+    background: #101827;
+    border: 1px solid #d5ad65;
+    border-radius: 6px;
+
     cursor: pointer;
-    z-index: 1001;
+    position: relative;
+    z-index: 1100;
 }
 
 .menu-toggle span {
-    display: block;
-    width: 100%;
+    display: block !important;
+    width: 25px;
     height: 3px;
-    background: #d5ad65;
-    border-radius: 3px;
-    transition: all 0.3s ease;
+    min-height: 3px;
+
+    background-color: #d5ad65 !important;
+    border-radius: 5px;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* Mobile navigation */
+/* Hamburger animation */
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0 !important;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
 @media (max-width: 900px) {
 
@@ -1707,7 +1735,8 @@ a img{
     }
 
     .menu-toggle {
-        display: flex;
+        display: flex !important;
+        flex-shrink: 0;
     }
 
     .nav-links {
@@ -1719,7 +1748,6 @@ a img{
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 0;
 
         background: #101827;
         padding: 15px 25px;
@@ -1729,13 +1757,13 @@ a img{
         pointer-events: none;
 
         transform: translateY(-10px);
-        transition: all 0.3s ease;
 
-        z-index: 1000;
-        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        transition: opacity 0.3s ease,
+                    transform 0.3s ease,
+                    visibility 0.3s ease;
+
+        z-index: 1050;
     }
-
-    /* Show menu when JavaScript adds active */
 
     .nav-links.active {
         opacity: 1;
@@ -1751,27 +1779,23 @@ a img{
     .nav-links a {
         display: block;
         padding: 14px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-links .nav-cta {
-        margin-top: 12px;
-        text-align: center;
     }
 
 }
 
-/* Desktop navigation */
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
 
 @media (min-width: 901px) {
 
     .menu-toggle {
-        display: none;
+        display: none !important;
     }
 
     .nav-links {
         display: flex;
-        align-items: center;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -1779,3 +1803,4 @@ a img{
     }
 
 }
+```
