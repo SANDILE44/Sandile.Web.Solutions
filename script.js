@@ -1,3 +1,4 @@
+```javascript
 /* =========================================
    SANDILE WEB SOLUTIONS
    Interactive Website Functionality
@@ -10,12 +11,13 @@
 
 const CONFIG = {
 
+    // WhatsApp number in international format.
     whatsappNumber: "27717378540",
 
-    formspreeEndpoint: "https://formspree.io/f/xqpbdjkg",
-
+    // Live restaurant demonstration.
     restaurantDemo: "https://sandile44.github.io/Restaurant/",
 
+    // Enable or disable scroll animations.
     animations: true
 
 };
@@ -34,7 +36,10 @@ if (menuToggle && navLinks) {
 
         const isOpen = navLinks.classList.toggle("active");
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
         menuToggle.setAttribute(
             "aria-label",
@@ -42,6 +47,9 @@ if (menuToggle && navLinks) {
         );
 
     });
+
+
+    // Close menu after selecting a navigation link.
 
     navLinks.querySelectorAll("a").forEach(link => {
 
@@ -51,26 +59,40 @@ if (menuToggle && navLinks) {
 
             menuToggle.setAttribute("aria-expanded", "false");
 
-            menuToggle.setAttribute("aria-label", "Open navigation");
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation"
+            );
 
         });
 
     });
 
+
+    // Close menu when clicking outside navigation.
+
     document.addEventListener("click", event => {
 
-        if (
-            !navLinks.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
+        const clickedInsideMenu = navLinks.contains(event.target);
+        const clickedToggle = menuToggle.contains(event.target);
+
+        if (!clickedInsideMenu && !clickedToggle) {
 
             navLinks.classList.remove("active");
 
             menuToggle.setAttribute("aria-expanded", "false");
 
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation"
+            );
+
         }
 
     });
+
+
+    // Close menu when pressing Escape.
 
     document.addEventListener("keydown", event => {
 
@@ -79,6 +101,11 @@ if (menuToggle && navLinks) {
             navLinks.classList.remove("active");
 
             menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation"
+            );
 
         }
 
@@ -110,240 +137,33 @@ const restaurantDemoLink = document.getElementById(
 
 if (restaurantDemoLink) {
 
-    restaurantDemoLink.href = CONFIG.restaurantDemo;
+    if (CONFIG.restaurantDemo.trim() !== "") {
 
-    restaurantDemoLink.style.display = "inline-block";
+        restaurantDemoLink.href = CONFIG.restaurantDemo;
 
-    restaurantDemoLink.target = "_blank";
+        restaurantDemoLink.style.display = "inline-block";
 
-    restaurantDemoLink.rel = "noopener noreferrer";
+        restaurantDemoLink.target = "_blank";
+
+        restaurantDemoLink.rel = "noopener noreferrer";
+
+    } else {
+
+        restaurantDemoLink.href = "#";
+
+        restaurantDemoLink.textContent = "Demonstration Coming Soon";
+
+        restaurantDemoLink.removeAttribute("target");
+
+        restaurantDemoLink.style.color = "#8792a0";
+
+    }
 
 }
 
 
 /* =========================================
-   4. CONTACT FORM
-   FORMSPREE EMAIL + WHATSAPP
-========================================= */
-
-const contactForm = document.getElementById("contactForm");
-
-const formStatus = document.getElementById("formStatus");
-
-const submitBtn = document.getElementById("submitBtn");
-
-const whatsappBtn = document.getElementById("whatsappBtn");
-
-
-/* =========================================
-   EMAIL ENQUIRY — FORMSPREE
-========================================= */
-
-if (contactForm && submitBtn && formStatus) {
-
-    contactForm.addEventListener("submit", async event => {
-
-        event.preventDefault();
-
-        // Validate the form
-
-        if (!contactForm.checkValidity()) {
-
-            contactForm.reportValidity();
-
-            return;
-
-        }
-
-        // Collect customer information
-
-        const formData = new FormData(contactForm);
-
-        const name = formData.get("name").trim();
-
-        const business = formData.get("business").trim();
-
-        const email = formData.get("email").trim();
-
-        const message = formData.get("message").trim();
-
-
-        // Prepare submission data
-
-        const submissionData = {
-
-            name: name,
-
-            business: business,
-
-            email: email,
-
-            message: message,
-
-            _subject: `New Website Enquiry - ${business}`
-
-        };
-
-
-        // Show loading state
-
-        submitBtn.disabled = true;
-
-        submitBtn.textContent = "Sending...";
-
-        formStatus.textContent = "";
-
-        formStatus.style.color = "";
-
-
-        try {
-
-            // Send enquiry to Formspree
-
-            const response = await fetch(CONFIG.formspreeEndpoint, {
-
-                method: "POST",
-
-                headers: {
-
-                    "Content-Type": "application/json",
-
-                    "Accept": "application/json"
-
-                },
-
-                body: JSON.stringify(submissionData)
-
-            });
-
-
-            const result = await response.json();
-
-
-            if (response.ok) {
-
-                // Successful submission
-
-                formStatus.textContent =
-                    "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.";
-
-                formStatus.style.color = "green";
-
-                contactForm.reset();
-
-            } else {
-
-                // Formspree returned an error
-
-                const errorMessage = result.errors
-                    ? result.errors.map(error => error.message).join(", ")
-                    : "Something went wrong. Please try again.";
-
-                formStatus.textContent = errorMessage;
-
-                formStatus.style.color = "red";
-
-                console.error("Formspree response:", result);
-
-            }
-
-        } catch (error) {
-
-            // Network or connection error
-
-            formStatus.textContent =
-                "Unable to send your enquiry. Please check your internet connection and try again.";
-
-            formStatus.style.color = "red";
-
-            console.error("Formspree error:", error);
-
-        } finally {
-
-            // Restore submit button
-
-            submitBtn.disabled = false;
-
-            submitBtn.textContent = "Send Enquiry →";
-
-        }
-
-    });
-
-}
-
-
-/* =========================================
-   WHATSAPP ENQUIRY
-========================================= */
-
-if (whatsappBtn && contactForm) {
-
-    whatsappBtn.addEventListener("click", () => {
-
-        // Validate the form
-
-        if (!contactForm.checkValidity()) {
-
-            contactForm.reportValidity();
-
-            return;
-
-        }
-
-
-        // Collect customer information
-
-        const name = document.getElementById("name").value.trim();
-
-        const business = document.getElementById("business").value.trim();
-
-        const email = document.getElementById("email").value.trim();
-
-        const message = document.getElementById("message").value.trim();
-
-
-        // Prepare WhatsApp message
-
-        const enquiry = `
-NEW WEBSITE ENQUIRY
-SANDILE WEB SOLUTIONS
-
-CLIENT DETAILS
-
-Name: ${name}
-
-Business Name: ${business}
-
-Email Address: ${email}
-
-
-PROJECT REQUIREMENTS
-
-${message}
-
-
-Sent through the Sandile Web Solutions website.
-        `.trim();
-
-
-        // Generate WhatsApp URL
-
-        const whatsappURL =
-            `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(enquiry)}`;
-
-
-        // Open WhatsApp
-
-        window.open(whatsappURL, "_blank", "noopener,noreferrer");
-
-    });
-
-}
-
-
-/* =========================================
-   5. SCROLL REVEAL ANIMATIONS
+   4. SCROLL REVEAL ANIMATIONS
 ========================================= */
 
 if (CONFIG.animations && "IntersectionObserver" in window) {
@@ -356,9 +176,13 @@ if (CONFIG.animations && "IntersectionObserver" in window) {
         ".contact-info"
     );
 
+
+    // Respect visitors who prefer reduced motion.
+
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
+
 
     if (!prefersReducedMotion) {
 
@@ -372,6 +196,7 @@ if (CONFIG.animations && "IntersectionObserver" in window) {
                 "opacity 0.7s ease, transform 0.7s ease";
 
         });
+
 
         const revealObserver = new IntersectionObserver(
 
@@ -394,14 +219,12 @@ if (CONFIG.animations && "IntersectionObserver" in window) {
             },
 
             {
-
                 threshold: 0.12,
-
                 rootMargin: "0px 0px -40px 0px"
-
             }
 
         );
+
 
         revealElements.forEach(element => {
 
@@ -415,7 +238,7 @@ if (CONFIG.animations && "IntersectionObserver" in window) {
 
 
 /* =========================================
-   6. NAVIGATION SCROLL EFFECT
+   5. NAVIGATION SCROLL EFFECT
 ========================================= */
 
 const header = document.querySelector(".header");
@@ -424,11 +247,16 @@ if (header) {
 
     window.addEventListener("scroll", () => {
 
-        header.style.boxShadow = window.scrollY > 40
+        if (window.scrollY > 40) {
 
-            ? "0 5px 25px rgba(0,0,0,0.15)"
+            header.style.boxShadow =
+                "0 5px 25px rgba(0,0,0,0.15)";
 
-            : "none";
+        } else {
+
+            header.style.boxShadow = "none";
+
+        }
 
     }, { passive: true });
 
@@ -436,8 +264,10 @@ if (header) {
 
 
 /* =========================================
-   7. BACK TO TOP BUTTON
+   6. BACK TO TOP BUTTON
 ========================================= */
+
+// Create button dynamically.
 
 const backToTop = document.createElement("button");
 
@@ -447,8 +277,12 @@ backToTop.className = "back-to-top";
 
 backToTop.setAttribute("aria-label", "Back to top");
 
+backToTop.type = "button";
+
 document.body.appendChild(backToTop);
 
+
+// Button styling.
 
 Object.assign(backToTop.style, {
 
@@ -489,22 +323,32 @@ Object.assign(backToTop.style, {
 });
 
 
+// Show button after scrolling.
+
 window.addEventListener("scroll", () => {
 
-    const visible = window.scrollY > 500;
+    if (window.scrollY > 500) {
 
-    backToTop.style.opacity = visible ? "1" : "0";
+        backToTop.style.opacity = "1";
 
-    backToTop.style.visibility = visible ? "visible" : "hidden";
+        backToTop.style.visibility = "visible";
 
-    backToTop.style.transform = visible
+        backToTop.style.transform = "translateY(0)";
 
-        ? "translateY(0)"
+    } else {
 
-        : "translateY(10px)";
+        backToTop.style.opacity = "0";
+
+        backToTop.style.visibility = "hidden";
+
+        backToTop.style.transform = "translateY(10px)";
+
+    }
 
 }, { passive: true });
 
+
+// Scroll to top when clicked.
 
 backToTop.addEventListener("click", () => {
 
@@ -520,9 +364,14 @@ backToTop.addEventListener("click", () => {
 
 
 /* =========================================
-   8. INITIALIZATION
+   7. CURRENT PAGE INITIALIZATION
 ========================================= */
 
-console.log(
-    "Sandile Web Solutions successfully initialized."
-);
+document.addEventListener("DOMContentLoaded", () => {
+
+    console.log(
+        "Sandile Web Solutions successfully initialized."
+    );
+
+});
+```
